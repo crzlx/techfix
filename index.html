@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TechFix — Otimização do Windows para o dia a dia e para jogos</title>
-<meta name="description" content="Explore o TechFix para Windows 64 bits. Compare Lite, Básica, Gamer e Completa e veja como revisar ajustes, organizar o PC e configurar seus jogos.">
+<meta name="description" content="Explore o TechFix para Windows 64 bits. Compare Start, Standard, Gamer e Premium e veja como revisar ajustes, organizar o PC e configurar seus jogos.">
 <meta name="theme-color" content="#09090e">
 <meta property="og:title" content="TechFix • Mais controle. Mais jogo.">
 <meta property="og:description" content="Conheça as quatro edições do TechFix para Windows. Lançamento em breve.">
 <meta property="og:image" content="https://crzlx.github.io/techfix/assets/chip.png">
 <link rel="icon" href="bolt.svg"><link rel="preload" href="assets/manrope.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+<link rel="stylesheet" href="style.css?v=13b"><script src="app.js?v=13b" defer></script>
 </head>
 <body>
 <a class="skip" href="#inicio">Ir para o conteúdo</a>
 <header><div class="wrap bar">
 <a href="#inicio" class="logo"><img src="bolt.svg" alt="">TechFix</a>
 <nav id="menu" aria-label="Principal"><a href="#inicio" aria-current="location">Visão geral</a><a href="#recursos">Recursos</a><a href="#versoes">Versões</a><a href="#duvidas">Dúvidas</a></nav>
-<a class="btn compact" href="#comparar">Comparar versões <i data-icon="diagonal"></i></a>
+<a class="btn compact" href="#participar">Lista de interesse <i data-icon="diagonal"></i></a>
 <button id="hamb" aria-controls="menu" aria-expanded="false" aria-label="Menu"><i data-icon="menu"></i></button>
 </div></header>
 <main>
@@ -29,7 +29,7 @@
 <h1>Mais controle.<br> <em>Mais jogo.</em></h1>
 <p>Otimize o Windows, acompanhe seu hardware e encontre as configurações certas para jogar. Você escolhe o que mudar no seu PC.</p>
 <div class="actions"><a class="btn primary" href="#versoes">Conhecer versões <i data-icon="down"></i></a><a class="btn ghost" href="#recursos"><i data-icon="screen"></i> Ver por dentro</a></div>
-<div class="os"><i data-icon="windows"></i> Windows 64 bits <span></span> Versão Lite gratuita</div>
+<div class="os"><i data-icon="windows"></i> Windows 64 bits <span></span> Versão Start gratuita</div>
 </div></div>
 <div class="wrap benefits">
 <div><i data-icon="sliders"></i><div><strong>Ajustes do Windows</strong><small>Revise cada mudança antes de aplicar.</small></div></div>
@@ -38,40 +38,51 @@
 </div>
 </section>
 <section class="wrap section" id="recursos">
-<div class="center reveal"><div class="label">Dentro do TechFix</div><h2>Veja como <em>funciona.</em></h2><p>Explore as telas do aplicativo antes do lançamento.</p></div>
+<div class="center reveal"><div class="label">Dentro do TechFix</div><h2>Veja como <em>funciona.</em></h2><p>Explore a versão 1.3 com dados de exemplo.</p></div>
 <div class="features reveal">
 <div class="tabs" role="tablist" aria-label="Telas do TechFix">
 <button role="tab" id="tab-0" aria-selected="true" aria-controls="panel"><i data-icon="sliders"></i>Ajustes</button>
 <button role="tab" id="tab-1" aria-selected="false" aria-controls="panel" tabindex="-1"><i data-icon="game"></i>Jogos</button>
 <button role="tab" id="tab-2" aria-selected="false" aria-controls="panel" tabindex="-1"><i data-icon="chip"></i>Requisitos</button>
 <button role="tab" id="tab-3" aria-selected="false" aria-controls="panel" tabindex="-1"><i data-icon="pulse"></i>Estimativa de FPS</button>
+<button role="tab" id="tab-4" aria-selected="false" aria-controls="panel" tabindex="-1"><i data-icon="screen"></i>Painel</button>
+<button role="tab" id="tab-5" aria-selected="false" aria-controls="panel" tabindex="-1"><i data-icon="pulse"></i>Monitoramento</button>
 </div>
 <div id="panel" role="tabpanel" aria-labelledby="tab-0" tabindex="0">
-<div class="explain" aria-live="polite"><div class="label" id="scope">Todas as edições</div><h3 id="featureTitle">Saiba o que cada ajuste faz.</h3><p id="featureText">Filtre as opções por nível de risco, leia o efeito de cada uma e revise a seleção antes de confirmar.</p><p id="featureNote">A tela mostra o catálogo da edição Completa. A quantidade de ajustes varia por edição.</p>
-<div class="pager"><button aria-label="Tela anterior" id="prev"><i data-icon="left"></i></button><span id="count">01 / 04</span><button aria-label="Próxima tela" id="next"><i data-icon="right"></i></button></div>
+<div class="explain" aria-live="polite"><div class="label" id="scope">Todas as edições</div><h3 id="featureTitle">Saiba o que cada ajuste faz.</h3><p id="featureText">Filtre as opções por nível de risco, leia o efeito de cada uma e revise a seleção antes de confirmar.</p><p id="featureNote">A tela mostra o catálogo da edição Premium. A quantidade de ajustes varia por edição.</p>
+<div class="pager"><button aria-label="Tela anterior" id="prev"><i data-icon="left"></i></button><span id="count">01 / 06</span><button aria-label="Próxima tela" id="next"><i data-icon="right"></i></button></div>
 </div>
-<button class="shot" id="zoom" aria-label="Ampliar captura do aplicativo"><img id="shot" src="assets/ajustes.png" loading="lazy" alt="Catálogo de ajustes da edição Completa"><i data-icon="zoom"></i></button>
+<button class="shot" id="zoom" aria-label="Ampliar captura do aplicativo"><img id="shot" src="assets/ajustes-13.png" loading="lazy" alt="Catálogo de ajustes da edição Premium"><i data-icon="zoom"></i></button>
 </div></div>
 </section>
 <section id="versoes" class="section tinted"><div class="wrap">
 <div class="heading reveal"><div><div class="label">Quatro edições</div><h2>Qual combina <em>com você?</em></h2></div><button class="btn ghost" id="match"><i data-icon="spark"></i> Qual é a minha versão?</button></div>
-<p class="intro">Comece pela Lite gratuita ou escolha uma edição para o dia a dia, para jogos ou para os dois.</p>
+<p class="intro">Comece pela Start gratuita ou escolha uma edição para o dia a dia, para jogos ou para os dois.</p>
 <div class="editions" id="cards"></div>
 <div class="notice"><i data-icon="clock"></i>Pré-lançamento. Preços, licenças e downloads serão divulgados aqui. Ainda não há vendas ou reservas.</div>
 <div id="comparar" class="reveal">
 <h3>Compare as versões</h3>
-<div class="tableWrap"><table aria-label="Recursos disponíveis por edição"><thead><tr><th scope="col">Recurso</th><th scope="col">Lite</th><th scope="col">Básica</th><th scope="col">Gamer</th><th scope="col">Completa</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="tableWrap"><table aria-label="Recursos disponíveis por edição"><thead><tr><th scope="col">Recurso</th><th scope="col">Start</th><th scope="col">Standard</th><th scope="col">Gamer</th><th scope="col">Premium</th></tr></thead><tbody id="rows"></tbody></table></div>
 <p class="fine">Catálogos da versão em desenvolvimento. O total indica opções disponíveis. A compatibilidade de cada ajuste depende do hardware e das configurações do Windows.</p>
 </div></div></section>
+<section id="participar" class="wrap section">
+<div class="invitation">
+<div><div class="label">Pré-lançamento</div><h2>Receba o <em>aviso.</em></h2>
+<p>Escolha uma edição e peça para receber um e-mail quando ela estiver disponível. Sem compromisso de compra.</p>
+<button class="btn primary" id="interest">Entrar na lista de interessados <i data-icon="right"></i></button></div>
+<div><div class="label">Contato direto</div><h2>Já <em>testou?</em></h2>
+<p>Encontrou um erro ou sentiu falta de algum recurso? Conte o que aconteceu e em qual edição.</p>
+<button class="btn ghost" id="feedback">Relatar bug ou dar feedback <i data-icon="diagonal"></i></button></div>
+</div></section>
 <section id="duvidas" class="wrap section">
 <div class="faq reveal"><div><div class="label">Dúvidas frequentes</div><h2>Antes de<br><em>começar.</em></h2><a class="textlink" href="mailto:pedroscandido289@gmail.com?subject=TechFix%20-%20D%C3%BAvida">Falar com o desenvolvedor <i data-icon="diagonal"></i></a></div>
 <div class="questions">
-<details open><summary>Quando vou poder baixar o TechFix?</summary><p>O aplicativo está em preparação. A Lite será gratuita para você experimentar. Ainda não há data de lançamento, preços ou condições de licença definidos para as demais edições.</p></details>
+<details open><summary>Quando vou poder baixar o TechFix?</summary><p>O aplicativo está em preparação. A Start será gratuita para você experimentar. Ainda não há data de lançamento, preços ou condições de licença definidos para as demais edições.</p></details>
 <details><summary>O TechFix funciona no meu computador?</summary><p>As quatro edições desta página são para Windows em computadores x64. Alguns ajustes exigem permissão de administrador, versões específicas do sistema ou componentes compatíveis. As leituras de sensores dependem do equipamento e dos drivers.</p></details>
-<details><summary>Por que a Gamer tem menos ajustes que a Básica?</summary><p>Os catálogos têm objetivos diferentes. A Básica inclui 100 ajustes de uso geral e atalhos de organização. A Gamer tem 70 ajustes, central de jogos, monitoramento e teste do mouse. A Completa reúne essas áreas em um catálogo de 164 opções.</p></details>
+<details><summary>O que muda ao trocar de edição?</summary><p>Cada edição inclui os ajustes da anterior. A Start oferece 30 ajustes gratuitos. A Standard chega a 110 e inclui organização. A Gamer reúne 140 e acrescenta jogos, monitoramento e teste do mouse. A Premium oferece 188, com mais controles de energia, do Explorador e do navegador.</p></details>
 <details><summary>O aplicativo aumenta o FPS ou reduz o ping?</summary><p>O TechFix ajuda a comparar configurações e a testar o que funciona no seu PC. O FPS exibido na previsão é uma estimativa. O resultado varia com o hardware, o jogo, a resolução e os drivers. Não há garantia de ganho de FPS ou de redução de latência de rede.</p></details>
 <details><summary>Posso desfazer um ajuste?</summary><p>A opção Restaurar permite recuperar preferências salvas pelo TechFix na conta original. Ela não recupera arquivos apagados nem alterações feitas fora do aplicativo. Leia os avisos de risco e mantenha cópias dos seus arquivos importantes.</p></details>
-<details><summary>O TechFix apaga arquivos ou desinstala programas?</summary><p>A área de organização ajuda a localizar arquivos e acessar controles do Windows. Na Completa você pode consultar arquivos grandes e aplicativos instalados. A listagem não apaga arquivos nem executa desinstaladores.</p></details>
+<details><summary>O TechFix apaga arquivos ou desinstala programas?</summary><p>A área de organização ajuda a localizar arquivos e acessar controles do Windows. A partir da Standard você pode consultar arquivos grandes e aplicativos instalados. A listagem não apaga arquivos nem executa desinstaladores.</p></details>
 </div></div>
 </section>
 </main>

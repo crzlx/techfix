@@ -18,29 +18,32 @@ const icons={
 function icon(key){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="'+(key==='windows'?'currentColor':'none')+'" stroke="currentColor" stroke-width="'+(key==='windows'?0:1.75)+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[key]+'"/></svg>'}
 document.querySelectorAll('[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon));
 const editions=[
- {name:'Lite',icon:'bolt',amount:26,goal:'Quero experimentar sem pagar',intro:'Conheça o fluxo de ajustes antes de escolher uma edição paga.',items:['26 ajustes gratuitos','Filtros por nível de risco','Revisão e restauração'],limit:'Sem ferramentas de organização, central de jogos, monitoramento ou teste do mouse.',extra:'No aplicativo em desenvolvimento, esta edição ainda aparece como Light.'},
- {name:'Básica',icon:'screen',amount:100,goal:'Quero organizar o Windows',intro:'Para quem usa o computador para trabalhar, estudar e navegar.',items:['100 ajustes de uso geral','Interface, busca e navegador','Atalhos de organização'],limit:'Sem central de jogos, monitoramento ou teste do mouse. O painel integrado de arquivos e aplicativos é exclusivo da Completa.',extra:'Acesse os controles de armazenamento e inicialização do Windows pelos atalhos da edição.'},
- {name:'Gamer',icon:'game',amount:70,goal:'Quero ajustar jogos e acompanhar meu PC',intro:'Para quem quer testar perfis gráficos e acompanhar o hardware.',items:['70 ajustes selecionados','Guias de jogos e previsão de FPS','Monitoramento e teste do mouse'],limit:'Sem a área de organização da Básica e da Completa. A previsão de FPS não mede a partida, e o teste do mouse não mede o atraso físico.',extra:'Compare requisitos e perfis em nove fichas de jogos. Use as estimativas como ponto de partida para medir o resultado no seu PC.'},
- {name:'Completa',icon:'layers',amount:164,goal:'Quero jogos e organização no mesmo lugar',intro:'Para quem alterna entre trabalho e jogos no mesmo computador.',items:['164 ajustes disponíveis','Todos os recursos de jogos','Organização integrada'],limit:'As leituras dependem dos sensores disponíveis. A organização não remove arquivos automaticamente. Alguns controles abrem o próprio Windows.',extra:'Além dos recursos Gamer, consulte arquivos grandes, entradas de inicialização e aplicativos instalados dentro do TechFix.'}
+ {name:'Start',icon:'bolt',amount:30,goal:'Quero experimentar sem pagar',intro:'Conheça o fluxo de ajustes antes de escolher uma edição paga.',items:['30 ajustes gratuitos','Filtros por nível de risco','Revisão e restauração'],limit:'Sem ferramentas de organização, central de jogos, monitoramento ou teste do mouse.',extra:'Explore as sugestões e revise o impacto antes de aplicar.'},
+ {name:'Standard',icon:'screen',amount:110,goal:'Quero organizar o Windows',intro:'Para quem usa o computador para trabalhar, estudar e navegar.',items:['110 ajustes de uso geral','Interface, busca e navegador','Organização de arquivos'],limit:'Sem central de jogos, monitoramento ou teste do mouse.',extra:'Acesse os controles de armazenamento e inicialização do Windows pelos atalhos da edição.'},
+ {name:'Gamer',icon:'game',amount:140,goal:'Quero ajustar jogos e acompanhar meu PC',intro:'Para quem quer testar perfis gráficos e acompanhar o hardware.',items:['140 ajustes selecionados','Guias de jogos e previsão de FPS','Monitoramento e teste do mouse'],limit:'Inclui a organização da Standard. A previsão de FPS não mede a partida, e o teste do mouse não mede o atraso físico.',extra:'Compare requisitos e perfis em nove fichas de jogos. Use as estimativas como ponto de partida para medir o resultado no seu PC.'},
+ {name:'Premium',icon:'layers',amount:188,goal:'Quero todos os ajustes disponíveis',intro:'Para quem alterna entre trabalho e jogos no mesmo computador.',items:['188 ajustes disponíveis','Todos os recursos de jogos','48 ajustes extras sobre a Gamer'],limit:'As leituras dependem dos sensores disponíveis. A organização não remove arquivos automaticamente. Alguns controles abrem o próprio Windows.',extra:'A Premium acrescenta 48 ajustes à Gamer, incluindo opções de energia, do Explorador e do navegador.'}
 ];
 $('cards').innerHTML=editions.map((e,i)=>`<article class="edition reveal"><div class="edTop">${icon(e.icon)}<span>${i?'Em breve':'Gratuita'}</span></div><h3>${e.name}</h3><p>${e.intro}</p><ul>${e.items.map(t=>'<li>'+icon('check')+t+'</li>').join('')}</ul><button class="btn ghost" data-ed="${i}" aria-label="Ver detalhes da edição ${e.name}">Ver detalhes ${icon('right')}</button></article>`).join('');
 const matrix=[
  ['Ajustes',...editions.map(e=>e.amount)],
  ['Revisão e restauração',true,true,true,true],
- ['Atalhos de organização',false,true,false,true],
- ['Sugestões por hardware',false,false,true,true],
+ ['Organização de arquivos',false,true,true,true],
+ ['Sugestões por hardware',true,true,true,true],
  ['Central de jogos e FPS',false,false,true,true],
  ['Monitoramento',false,false,true,true],
  ['Teste do mouse',false,false,true,true],
- ['Painel de arquivos e apps',false,false,false,true]
+ ['Painel de arquivos e apps',false,true,true,true],
+ ['Catálogo completo',false,false,false,true]
 ];
 $('rows').innerHTML=matrix.map(([feature,...cells])=>'<tr><th scope="row">'+feature+'</th>'+cells.map(v=>'<td>'+(typeof v==='number'?v:v?icon('check')+'<span class="sr">Incluído</span>':'<span aria-hidden="true">—</span><span class="sr">Não incluído</span>')+'</td>').join('')+'</tr>').join('');
 const tabs=[...document.querySelectorAll('[role=tab]')];
 const screens=[
- ['ajustes','Saiba o que cada ajuste faz.','Filtre as opções por nível de risco, leia o efeito de cada uma e revise a seleção antes de confirmar.','A tela mostra o catálogo da edição Completa. A quantidade de ajustes varia por edição.','Ajustes da edição Completa separados por risco'],
+ ['ajustes','Saiba o que cada ajuste faz.','Filtre as opções por nível de risco, leia o efeito de cada uma e revise a seleção antes de confirmar.','A tela mostra o catálogo da edição Premium. A quantidade de ajustes varia por edição.','Ajustes da edição Premium separados por risco'],
  ['jogos','Escolha um perfil para jogar.','Selecione um jogo e compare cinco perfis gráficos. Veja as sugestões para o hardware detectado e siga o guia para testar as mudanças.','As orientações são aplicadas por você nas configurações do jogo.','Guia do VALORANT na edição Gamer'],
  ['requisitos','Seu PC roda o jogo?','Consulte os requisitos mínimos e recomendados lado a lado. Confira processador, placa de vídeo, memória e sistema antes de instalar.','A biblioteca atual contém nove fichas. As edições Java e Bedrock do Minecraft têm fichas separadas.','Requisitos mínimos e recomendados do VALORANT'],
- ['fps','Compare antes de jogar.','Veja as faixas de FPS estimadas para diferentes níveis de qualidade e registre as suas próprias medições para comparar.','Os números da tela são projeções de exemplo. O desempenho real varia conforme o computador e o jogo.','Projeções de FPS em três perfis gráficos']
+ ['fps','Compare antes de jogar.','Veja as faixas de FPS estimadas para diferentes níveis de qualidade e registre as suas próprias medições para comparar.','Os números da tela são projeções de exemplo. O desempenho real varia conforme o computador e o jogo.','Projeções de FPS em três perfis gráficos'],
+ ['inicio','Conheça seu computador.','Veja processador, memória e placa de vídeo e abra as sugestões para o seu PC.','Meu TechFix mostra a edição e dá acesso ao histórico local.','Visão geral da edição Premium'],
+ ['monitor','Acompanhe o uso do PC.','Observe CPU, GPU, memória e disco enquanto usa seus programas.','As leituras dependem dos sensores disponíveis.','Monitoramento da edição Premium com dados de exemplo']
 ];
 let current=0;
 function change(i,focus=false){
@@ -48,15 +51,15 @@ function change(i,focus=false){
  tabs.forEach((t,j)=>{t.setAttribute('aria-selected',j===current);t.tabIndex=j===current?0:-1});
  const [img,title,desc,note,alt]=screens[current];
  $('panel').setAttribute('aria-labelledby',tabs[current].id);
- $('scope').textContent=current?'Gamer e Completa':'Todas as edições';
+ $('scope').textContent=current!==0&&current!==4?'Gamer e Premium':'Todas as edições';
  $('featureTitle').textContent=title;$('featureText').textContent=desc;$('featureNote').textContent=note;
- $('shot').src='assets/'+img+'.png';$('shot').alt=alt;$('count').textContent='0'+(current+1)+' / 04';
+ $('shot').src='assets/'+img+'-13.png';$('shot').alt=alt;$('count').textContent='0'+(current+1)+' / 0'+tabs.length;
  if(focus)tabs[current].focus({preventScroll:true});
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('zoom').animate([{opacity:.4,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:350,easing:'ease-out'});
 }
 tabs.forEach((tab,i)=>{
  tab.onclick=()=>change(i);
- tab.onkeydown=e=>{const k={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:3}[e.key];if(k!==undefined){e.preventDefault();change(k,true)}};
+ tab.onkeydown=e=>{const k={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:tabs.length-1}[e.key];if(k!==undefined){e.preventDefault();change(k,true)}};
 });
 $('prev').onclick=()=>change(current-1);$('next').onclick=()=>change(current+1);
 const modal=$('modal');
@@ -73,8 +76,8 @@ function choose(){
 }
 function detail(i,picked){
  const e=editions[i];
- show((picked?'Sugestão • ':'')+'TechFix '+e.name,`<div class="label">${i?'Edição paga':'Gratuita'} · Em breve</div><p>${e.intro}</p><ul>${e.items.map(x=>'<li>'+icon('check')+x+'</li>').join('')}</ul><p>${e.extra}</p><h4>Limitações</h4><p>${e.limit}</p><button class="textlink" id="again">${picked?'Refazer escolha':'Qual versão combina comigo?'} ${icon('right')}</button><a class="btn primary" href="mailto:pedroscandido289@gmail.com?subject=${encodeURIComponent('Dúvida sobre o TechFix '+e.name)}">Tirar dúvida por e-mail ${icon('diagonal')}</a>`);
- $('again').onclick=choose;
+ show((picked?'Sugestão • ':'')+'TechFix '+e.name,`<div class="label">${i?'Edição paga':'Gratuita'} · Em breve</div><p>${e.intro}</p><ul>${e.items.map(x=>'<li>'+icon('check')+x+'</li>').join('')}</ul><p>${e.extra}</p><h4>Limitações</h4><p>${e.limit}</p><button class="btn ghost" id="joinEdition">Entrar na lista de interessados</button><button class="textlink" id="again">${picked?'Refazer escolha':'Qual versão combina comigo?'} ${icon('right')}</button><a class="btn primary" href="mailto:pedroscandido289@gmail.com?subject=${encodeURIComponent('Dúvida sobre o TechFix '+e.name)}">Tirar dúvida por e-mail ${icon('diagonal')}</a>`);
+ $('again').onclick=choose; $('joinEdition').onclick=()=>contact(false,i);
 }
 $('cards').onclick=e=>{const b=e.target.closest('[data-ed]');if(b)detail(+b.dataset.ed,false)};
 $('inside').onclick=e=>{const b=e.target.closest('[data-pick]');if(b)detail(+b.dataset.pick,true)};
@@ -95,3 +98,48 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
  const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('arrive');io.unobserve(e.target)}}),{threshold:.04});
  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 }
+
+// A mensagem permanece no navegador até o visitante abrir o e-mail ou copiar.
+function contact(feedback,edition=-1){
+ const address='pedroscandido289@gmail.com';
+ show(feedback?'Relatar bug ou dar feedback':'Lista de interessados',`
+ <form id="contactForm">
+ <label>Edição<select id="which">${editions.map((e,i)=>'<option '+(i===edition?'selected':'')+'>'+e.name+'</option>').join('')}<option ${edition<0?'selected':''}>Ainda não escolhi</option></select></label>
+ ${feedback?`<label>Assunto<select id="topic"><option>Relato de bug</option><option>Sugestão</option><option>Comentário</option></select></label>
+ <label>Mensagem<textarea id="message" required maxlength="500" rows="5" placeholder="Em que tela você estava? O que aconteceu e o que esperava que acontecesse?"></textarea></label>
+ <small>Se puder, indique a versão do Windows. Evite senhas, códigos de licença e dados pessoais.</small>`:
+ '<p>Envie o pedido pelo endereço em que deseja receber o aviso de lançamento. Sem cobrança ou reserva. Para sair da lista, basta responder ao e-mail.</p>'}
+ <button class="btn primary">Abrir meu e-mail ${icon('diagonal')}</button>
+ <small>Confira a mensagem e clique em Enviar no seu e-mail. Se preferir, copie o texto e envie para <strong>${address}</strong>.</small>
+ <button class="btn ghost" type="button" id="copyNote">Copiar mensagem</button>
+ <output id="copyStatus" aria-live="polite"></output>
+ <textarea hidden readonly aria-label="Mensagem para copiar" id="manualCopy" rows="4"></textarea>
+ </form>`);
+ const form=$('contactForm');
+ if(feedback)$('message').oninput=()=> $('message').setCustomValidity('');
+ function draft(){
+   const edition=$('which').value;
+   const topic=feedback?$('topic').value:'Lista de interessados';
+   const subject='[TechFix] '+topic+' · '+edition;
+   const msg=feedback?$('message').value.trim():'Quero receber por e-mail o aviso de lançamento do TechFix.';
+   if(!msg){$('message').setCustomValidity('Descreva o que aconteceu.');form.reportValidity();return}
+   return {subject,body:subject+'\n\n'+msg};
+ }
+ form.onsubmit=e=>{
+   e.preventDefault();
+   const mail=draft();
+   if(mail)location.href='mailto:'+address+'?subject='+encodeURIComponent(mail.subject)+'&body='+encodeURIComponent(mail.body);
+ };
+ form.oninput=()=>{$('copyStatus').textContent='';$('manualCopy').hidden=true};
+ $('copyNote').onclick=async()=>{
+   const mail=draft();
+   if(!mail)return;
+   const status=$('copyStatus'),field=$('manualCopy');
+   try{await navigator.clipboard.writeText(mail.body);status.textContent='Mensagem copiada. Cole no seu e-mail e envie.'}
+   catch{field.hidden=false;field.value=mail.body;field.select();status.textContent='Copie o texto selecionado e envie pelo seu e-mail.'}
+ };
+}
+$('interest').onclick=()=>contact(false);
+$('feedback').onclick=()=>contact(true);
+if(location.hash==='#feedback')contact(true,['Start','Standard','Gamer','Premium'].indexOf(new URLSearchParams(location.search).get('edicao')));
+
