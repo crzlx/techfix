@@ -148,3 +148,8 @@ $('interest').onclick=()=>contact(false);
 $('feedback').onclick=()=>contact(true);
 if(location.hash==='#feedback')contact(true,['Start','Standard','Gamer','Premium'].indexOf(new URLSearchParams(location.search).get('edicao')));
 
+
+$('supportTop').onclick=()=>{
+ show('Apoie o TechFix','<div class="label">Apoio voluntário</div><p>'+ $('supportText').textContent +'</p><a class="btn primary" target="_blank" rel="noopener noreferrer" href="'+$('livepix').href+'">Apoiar pelo LivePix '+icon('diagonal')+'</a><button class="textlink" id="supportBack">Continuar no site</button>');
+ $('supportBack').onclick=()=>modal.close();
+};
