@@ -10,14 +10,14 @@
 <meta property="og:description" content="Conheça as quatro edições do TechFix para Windows. Preços de pré-venda.">
 <meta property="og:image" content="https://crzlx.github.io/techfix/assets/chip.png">
 <link rel="icon" href="bolt.svg"><link rel="preload" href="assets/manrope.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=135a"><script src="app.js?v=135a" defer></script>
+<link rel="stylesheet" href="style.css?v=135c"><script src="app.js?v=135c" defer></script>
 </head>
 <body>
 <a class="skip" href="#inicio">Ir para o conteúdo</a>
 <header><div class="wrap bar">
 <a href="#inicio" class="logo"><img src="bolt.svg" alt="">TechFix</a>
 <nav id="menu" aria-label="Principal"><a href="#inicio" aria-current="location">Visão geral</a><a href="#recursos">Recursos</a><a href="#versoes">Versões</a><a href="#duvidas">Dúvidas</a></nav>
-<a class="btn compact" href="#participar">Lista de interesse <i data-icon="diagonal"></i></a>
+<a class="btn compact" href="#versoes">Escolher edição <i data-icon="diagonal"></i></a>
 <button id="hamb" aria-controls="menu" aria-expanded="false" aria-label="Menu"><i data-icon="menu"></i></button>
 </div></header>
 <main>
@@ -60,7 +60,15 @@
 <div class="heading reveal"><div><div class="label">Quatro edições</div><h2>Qual combina <em>com você?</em></h2></div><button class="btn ghost" id="match"><i data-icon="spark"></i> Qual é a minha versão?</button></div>
 <p class="intro">A Start é gratuita. Nas edições pagas, você paga uma única vez e recebe uma licença vitalícia da edição escolhida para uma instalação.</p>
 <div class="editions" id="cards"></div>
-<div class="notice"><i data-icon="clock"></i>Preços de pré-venda válidos até o lançamento. A lista de interesse é gratuita e não reserva uma licença.</div>
+<div class="notice"><i data-icon="clock"></i>Preços de pré-venda válidos até o lançamento. O atendimento é por e-mail. Confirme o prazo de entrega antes de pagar.</div>
+<section class="steps" aria-labelledby="how">
+<h3 id="how">Da escolha à ativação</h3>
+<ol>
+<li><strong>Peça por e-mail</strong>Escolha a edição e envie a mensagem. Você combina o prazo de entrega e as condições de suporte com a TechFix.</li>
+<li><strong>Pague na InfinitePay</strong>Para as edições pagas, você recebe um link individual válido por 24 horas. Confira o total e escolha Pix ou cartão.</li>
+<li><strong>Confirme o pagamento</strong>Após pagar, clique em Continuar e envie o código de retorno na mesma conversa. A TechFix verifica o pagamento e envia o ZIP.</li>
+<li><strong>Ative no seu PC</strong>Extraia o ZIP e abra TechFix.exe. Em Meu TechFix → Ativar licença, copie o ID e envie à TechFix. Cole a licença recebida e clique em Ativar e reabrir.</li>
+</ol></section>
 <div id="comparar" class="reveal">
 <h3>Compare as versões</h3>
 <div class="tableWrap"><table aria-label="Recursos disponíveis por edição"><thead><tr><th scope="col">Recurso</th><th scope="col">Start</th><th scope="col">Standard</th><th scope="col">Gamer</th><th scope="col">Premium</th></tr></thead><tbody id="rows"></tbody></table></div>
@@ -68,9 +76,9 @@
 </div></div></section>
 <section id="participar" class="wrap section">
 <div class="invitation">
-<div><div class="label">Pré-lançamento</div><h2>Receba o <em>aviso.</em></h2>
-<p>Escolha uma edição e peça para receber um e-mail quando ela estiver disponível. Sem compromisso de compra.</p>
-<button class="btn primary" id="interest">Entrar na lista de interessados <i data-icon="right"></i></button></div>
+<div><div class="label">Windows 64 bits</div><h2>Experimente a <em>Start.</em></h2>
+<p>Peça o aplicativo por e-mail e experimente os 30 ajustes gratuitos. A Start abre sem pagamento e sem código de ativação.</p>
+<button class="btn primary" id="interest">Solicitar Start grátis <i data-icon="right"></i></button></div>
 <div><div class="label">Contato direto</div><h2>Já <em>testou?</em></h2>
 <p>Encontrou um erro ou sentiu falta de algum recurso? Conte o que aconteceu e em qual edição.</p>
 <button class="btn ghost" id="feedback">Relatar bug ou dar feedback <i data-icon="diagonal"></i></button></div>
@@ -84,7 +92,8 @@
 <section id="duvidas" class="wrap section">
 <div class="faq reveal"><div><div class="label">Dúvidas frequentes</div><h2>Antes de<br><em>começar.</em></h2><a class="textlink" href="mailto:pedroscandido289@gmail.com?subject=TechFix%20-%20D%C3%BAvida">Falar com o desenvolvedor <i data-icon="diagonal"></i></a></div>
 <div class="questions">
-<details open><summary>Quando vou poder baixar o TechFix?</summary><p>A data de lançamento ainda será confirmada. Entre na lista de interesse para receber o aviso por e-mail. O site não recebe pagamentos pela licença.</p></details>
+<details open><summary>Quando recebo o aplicativo?</summary><p>A entrega é manual. Combine o prazo por e-mail antes da compra. O aplicativo abre na Start. Para as edições pagas, a TechFix envia a licença após verificar o pagamento e receber o ID da instalação.</p></details>
+<details><summary>Paguei e não apareceu o código de retorno. E agora?</summary><p>Guarde o comprovante e responda ao e-mail do pedido com o número do pedido. Aguarde a conferência antes de pagar novamente. Nunca envie senhas ou dados de cartão.</p></details>
 <details><summary>Como funciona a licença vitalícia?</summary><p>A edição comprada não vence e não tem mensalidade. A ativação offline usa o ID da instalação na sua conta do Windows. Se trocar de PC, mudar de conta ou reinstalar o sistema, entre em contato para consultar a reemissão.</p></details>
 <details><summary>O TechFix funciona no meu computador?</summary><p>As quatro edições desta página são para Windows em computadores x64. Alguns ajustes exigem permissão de administrador, versões específicas do sistema ou componentes compatíveis. As leituras de sensores dependem do equipamento e dos drivers.</p></details>
 <details><summary>O que muda ao trocar de edição?</summary><p>Cada edição inclui os ajustes da anterior. A Start oferece 30 ajustes gratuitos. A Standard chega a 110 e inclui organização. A Gamer reúne 140 e acrescenta jogos, monitoramento e teste do mouse. A Premium oferece 188, com mais controles de energia, do Explorador e do navegador.</p></details>

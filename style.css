@@ -166,3 +166,14 @@ footer .wrap{flex-direction:column;align-items:flex-start}.explain h3{margin:12p
 #supportTop svg:last-child{width:17px;height:17px;margin-left:4px}
 #supportTop:hover{border-color:#cf9cff;background:#472866}
 #supportTop:focus-visible{outline:3px solid #ddbcff;outline-offset:4px}
+
+.edition .order{margin-top:10px}
+.steps{margin:52px 0 0}
+.steps h3{font-size:clamp(24px,3vw,36px);letter-spacing:-.04em}
+.steps ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);padding:0;gap:22px;counter-reset:step}
+.steps li{border-top:1px solid #58477e;padding:20px 0;color:var(--soft);font-size:15px;line-height:1.65}
+.steps li:before{counter-increment:step;content:counter(step,decimal-leading-zero);color:#c7a6ff;font:600 14px monospace}
+.steps strong{display:block;margin:10px 0 6px;color:#faf9ff;font-size:17px}
+#contactForm small{overflow-wrap:anywhere}
+@media(max-width:980px){.steps ol{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:580px){.steps ol{grid-template-columns:1fr;gap:0}}
