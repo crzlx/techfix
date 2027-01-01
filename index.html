@@ -10,7 +10,7 @@
 <meta property="og:description" content="Conheça as quatro edições do TechFix para Windows. Preços de pré-venda.">
 <meta property="og:image" content="https://crzlx.github.io/techfix/assets/chip.png">
 <link rel="icon" href="bolt.svg"><link rel="preload" href="assets/manrope.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=135discord1"><script src="app.js?v=135discord1" defer></script>
+<link rel="stylesheet" href="style.css?v=135guide2"><script src="app.js?v=135discord1" defer></script>
 </head>
 <body>
 <a class="skip" href="#inicio">Ir para o conteúdo</a>
@@ -62,13 +62,35 @@
 <div class="editions" id="cards"></div>
 <div class="notice"><i data-icon="clock"></i>Preços de pré-venda até o lançamento. Escolha a edição no Discord e confirme o prazo de ativação com a equipe antes de pagar.</div>
 <section class="steps" aria-labelledby="how">
-<h3 id="how">Da escolha à ativação</h3>
+<div class="steps-intro">
+<h3 id="how">Da escolha à <em>ativação</em></h3>
+<p>Acompanhe sua compra pelo canal privado no Discord. Se precisar voltar ao atendimento, use <b>/atendimento</b>.</p>
+<a class="btn primary" href="https://discord.gg/PpwWHqQFUd" target="_blank" rel="noopener noreferrer">Abrir Discord <i data-icon="diagonal"></i></a>
+<small>A edição Start é gratuita e dispensa ativação.</small>
+</div>
 <ol>
-<li><strong>Entre no Discord</strong>Em <a href="https://discord.gg/PpwWHqQFUd" target="_blank" rel="noopener noreferrer">#comprar-techfix</a>, escolha a edição e informe o nome para a licença. O bot abre um canal privado para você e a equipe.</li>
-<li><strong>Gere seu link</strong>No atendimento, clique em Meu link. Confira a edição e o valor. O link da InfinitePay vale por 24 horas e aceita Pix ou cartão.</li>
-<li><strong>Confirme o pagamento</strong>Após pagar, clique em Continuar, copie o código e cole em Confirmar pagamento no atendimento. Guarde o comprovante.</li>
-<li><strong>Ative no Windows</strong>Em Meu TechFix → Ativar licença, copie o ID e use Enviar ID no Discord. Após a conferência da equipe, clique em Retirar licença e cole o código no app.</li>
-</ol></section>
+<li><details open>
+<summary><span class="step-num">01</span><span>Escolha sua edição</span><small>Discord</small></summary>
+<p>Entre em <b>#comprar-techfix</b>, escolha Standard, Gamer ou Premium e informe o nome para a licença. O bot vai abrir um canal privado. Confirme o prazo de ativação com a equipe antes de pagar.</p>
+</details></li>
+<li><details>
+<summary><span class="step-num">02</span><span>Gere o link e pague</span><small>InfinitePay</small></summary>
+<p>No canal privado, clique em <b>Gerar link</b> e depois em <b>Pagar na InfinitePay</b>. Confira a edição e o valor antes de pagar por Pix ou cartão. O link vale por 24 horas.</p>
+</details></li>
+<li><details>
+<summary><span class="step-num">03</span><span>Confirme o pagamento</span><small>Discord</small></summary>
+<p>Após pagar, clique em <b>Continuar</b> na InfinitePay. Na página da TechFix, selecione <b>Copiar código</b>. Volte ao canal privado, clique em <b>Confirmar pagamento</b> e cole o código. Ele serve só para confirmar a compra. Se não aparecer, guarde o comprovante e chame a equipe antes de pagar de novo.</p>
+</details></li>
+<li><details>
+<summary><span class="step-num">04</span><span>Envie o ID do computador</span><small>Windows</small></summary>
+<p>No PC que vai usar a licença, <a href="https://github.com/crzlx/techfix/releases/download/v1.3.5/TechFix-1.3.5-Windows.zip">baixe o TechFix Start</a>, extraia o ZIP e abra <b>TechFix.exe</b>. Vá em <b>Meu TechFix → Ativar licença → Copiar ID</b>. No canal privado do Discord, clique em <b>Enviar ID</b> e cole o identificador.</p>
+</details></li>
+<li><details>
+<summary><span class="step-num">05</span><span>Ative sua licença</span><small>TechFix</small></summary>
+<p>Aguarde a conferência da equipe. Quando a licença estiver liberada, clique em <b>Retirar licença</b> no canal privado ou use <b>/minhas</b> no Discord. Cole a licença em <b>Meu TechFix → Ativar licença</b> no mesmo PC e clique em <b>Ativar e reabrir</b>.</p>
+</details></li>
+</ol>
+</section>
 <div id="comparar" class="reveal">
 <h3>Compare as versões</h3>
 <div class="tableWrap"><table aria-label="Recursos disponíveis por edição"><thead><tr><th scope="col">Recurso</th><th scope="col">Start</th><th scope="col">Standard</th><th scope="col">Gamer</th><th scope="col">Premium</th></tr></thead><tbody id="rows"></tbody></table></div>
