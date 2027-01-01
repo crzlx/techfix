@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>TechFix • Confirmação do pedido</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 70% 0,#302054,transparent 60%),#0e0c16;color:#faf8ff;font:16px/1.6 system-ui;padding:20px}main{width:min(100%,560px);min-width:0;background:#181523;border:1px solid #39344e;border-radius:24px;padding:clamp(20px,5vw,44px)}b{color:#c3a8ff;letter-spacing:2px;font-size:14px}h1{line-height:1.12;letter-spacing:-.04em}p,small{color:#c6bfd7}code{display:block;background:#100f19;padding:16px;border-radius:12px;overflow-wrap:anywhere}button,a{display:inline-block;background:#bb9afa;color:#170d2a;font:inherit;font-weight:600;border:none;border-radius:12px;padding:12px 16px;margin:14px 6px 8px 0;text-decoration:none;cursor:pointer}a{background:#332c47;color:white}button:hover,a:hover{filter:brightness(1.12)}small{display:block;margin-top:20px}
+</style></head><body><main>
+<b>ϟ TECHFIX &nbsp; / &nbsp; PEDIDOS</b>
+<h1 id="title">Confira seu pedido</h1>
+<p id="info">O código de retorno está incompleto. Se você já pagou, fale com a TechFix pelo canal da compra antes de tentar pagar de novo.</p>
+<section hidden id="result"><code></code><button type="button">Copiar código</button></section>
+<a href="mailto:pedroscandido289@gmail.com">Falar por e-mail</a>
+<small>A TechFix verifica o pagamento diretamente com a InfinitePay antes de emitir a licença. Nunca envie senhas ou dados do cartão.</small>
+</main><script>
+const q=new URLSearchParams(location.search)
+history.replaceState(null,'',location.pathname)
+const parts=['order_nsu','slug','transaction_nsu'].map(k=>q.getAll(k).length===1?q.get(k):'')
+if(/^TF-[a-f0-9]{32}$/.test(parts[0]) && parts.every(x=>/^[a-zA-Z0-9_.:-]{1,200}$/.test(x))){
+ const code=parts.join('|')
+ document.querySelector('section').hidden=false
+ document.querySelector('h1').textContent='Envie seu código à TechFix'
+ document.querySelector('p').textContent='Antes de fechar a página, copie o código e envie pelo canal em que fez a compra ou por e-mail. Guarde também o comprovante.'
+ document.querySelector('code').textContent=code
+ document.querySelector('a').href+='?subject=Pedido%20TechFix&body='+encodeURIComponent(code)
+ document.querySelector('button').onclick=async function(){
+ try{await navigator.clipboard.writeText(code);this.textContent='Código copiado ✓'}
+ catch{this.textContent='Selecione e copie o código acima'}
+ }
+}
+</script></body></html>
