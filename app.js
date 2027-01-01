@@ -28,7 +28,7 @@ function priceBlock(e){
  if(!e.pre)return '<div class="priceBlock"><strong>Grátis</strong><span>Também após o lançamento</span><b>Sem código de ativação</b></div>';
  return `<div class="priceBlock"><strong>${reais(e.pre)}</strong><span>No lançamento: ${reais(e.regular)}</span><b>Economize ${reais(e.regular-e.pre)}</b></div>`;
 }
-$('cards').innerHTML=editions.map((e,i)=>`<article class="edition reveal"><div class="edTop">${icon(e.icon)}<span>${i?'Pré-venda':'Gratuita'}</span></div><h3>${e.name}</h3>${priceBlock(e)}<p>${e.intro}</p><ul>${e.items.map(t=>'<li>'+icon('check')+t+'</li>').join('')}</ul><button class="btn ghost" data-ed="${i}" aria-label="Ver detalhes da edição ${e.name}">Ver detalhes ${icon('right')}</button><button class="btn order ${i?'primary':'ghost'}" data-order="${i}">${i?'Comprar '+e.name:'Solicitar Start grátis'}</button></article>`).join('');
+$('cards').innerHTML=editions.map((e,i)=>`<article class="edition reveal"><div class="edTop">${icon(e.icon)}<span>${i?'Pré-venda':'Gratuita'}</span></div><h3>${e.name}</h3>${priceBlock(e)}<p>${e.intro}</p><ul>${e.items.map(t=>'<li>'+icon('check')+t+'</li>').join('')}</ul><button class="btn ghost" data-ed="${i}" aria-label="Ver detalhes da edição ${e.name}">Ver detalhes ${icon('right')}</button><button class="btn order ${i?'primary':'ghost'}" data-order="${i}">${i?'Comprar '+e.name:'Baixar Start grátis'}</button></article>`).join('');
 const matrix=[
  ['Ajustes',...editions.map(e=>e.amount)],
  ['Revisão e restauração',true,true,true,true],
@@ -81,10 +81,10 @@ function choose(){
 }
 function detail(i,picked){
  const e=editions[i];
- show((picked?'Sugestão • ':'')+'TechFix '+e.name,`<div class="label">${i?'Pré-venda · Licença vitalícia':'Edição gratuita'}</div>${priceBlock(e)}<p>${e.intro}</p><ul>${e.items.map(x=>'<li>'+icon('check')+x+'</li>').join('')}</ul><p>${e.extra}</p><h4>Limitações</h4><p>${e.limit}</p><button class="btn primary" id="joinEdition">${i?"Comprar "+e.name:"Solicitar Start grátis"}</button><button class="textlink" id="again">${picked?'Refazer escolha':'Qual versão combina comigo?'} ${icon('right')}</button><a class="btn ghost" href="mailto:pedroscandido289@gmail.com?subject=${encodeURIComponent('Dúvida sobre o TechFix '+e.name)}">Tirar dúvida por e-mail ${icon('diagonal')}</a>`);
- $('again').onclick=choose; $('joinEdition').onclick=()=>contact(false,i);
+ show((picked?'Sugestão • ':'')+'TechFix '+e.name,`<div class="label">${i?'Pré-venda · Licença vitalícia':'Edição gratuita'}</div>${priceBlock(e)}<p>${e.intro}</p><ul>${e.items.map(x=>'<li>'+icon('check')+x+'</li>').join('')}</ul><p>${e.extra}</p><h4>Limitações</h4><p>${e.limit}</p><button class="btn primary" id="joinEdition">${i?"Comprar "+e.name:"Baixar Start grátis"}</button><button class="textlink" id="again">${picked?'Refazer escolha':'Qual versão combina comigo?'} ${icon('right')}</button><a class="btn ghost" href="https://discord.gg/PpwWHqQFUd" target="_blank" rel="noopener noreferrer">Suporte no Discord ${icon('diagonal')}</a>`);
+ $('again').onclick=choose; $('joinEdition').onclick=()=>order(i);
 }
-$('cards').onclick=e=>{const buy=e.target.closest('[data-order]');if(buy)return contact(false,+buy.dataset.order);const b=e.target.closest('[data-ed]');if(b)detail(+b.dataset.ed,false)};
+$('cards').onclick=e=>{const buy=e.target.closest('[data-order]');if(buy)return order(+buy.dataset.order);const b=e.target.closest('[data-ed]');if(b)detail(+b.dataset.ed,false)};
 $('inside').onclick=e=>{const b=e.target.closest('[data-pick]');if(b)detail(+b.dataset.pick,true)};
 $('match').onclick=choose;
 function menu(open){$('hamb').setAttribute('aria-expanded',open);$('menu').classList.toggle('open',open);$('hamb').innerHTML=icon(open?'close':'menu')}
@@ -104,51 +104,17 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 }
 
-// A mensagem permanece no navegador até o visitante abrir o e-mail ou copiar.
-function contact(feedback,edition=-1){
- const address='pedroscandido289@gmail.com';
- show(feedback?'Relatar bug ou dar feedback':'Solicitar TechFix '+editions[edition].name,`
- <form id="contactForm">
- ${feedback?`<label>Edição<select id="which">${editions.map((e,i)=>'<option '+(i===edition?'selected':'')+'>'+e.name+'</option>').join('')}<option ${edition<0?'selected':''}>Ainda não escolhi</option></select></label>`:`<div class="label">${edition?'Pré-venda • Pagamento único':'Start • Gratuita'}</div>${priceBlock(editions[edition])}`}
- ${feedback?`<label>Assunto<select id="topic"><option>Relato de bug</option><option>Sugestão</option><option>Comentário</option></select></label>
- <label>Mensagem<textarea id="message" required maxlength="500" rows="5" placeholder="Em que tela você estava? O que aconteceu e o que esperava que acontecesse?"></textarea></label>
- <small>Se puder, indique a versão do Windows. Evite senhas, códigos de licença e dados pessoais.</small>`:
- edition?'<p>Licença vitalícia para uma instalação no Windows 64 bits. Confirme o prazo por e-mail. Você receberá um link individual da InfinitePay para pagar por Pix ou cartão. Após a conferência, enviamos o aplicativo e pedimos o ID para emitir a licença.</p>':'<p>Peça o ZIP para Windows 64 bits. A Start é gratuita e dispensa ativação.</p>'}
- <button class="btn primary">Abrir meu e-mail ${icon('diagonal')}</button>
- <small>Confira a mensagem e clique em Enviar no seu e-mail. Se preferir, copie o texto e envie para <strong>${address}</strong>.</small>
- <button class="btn ghost" type="button" id="copyNote">Copiar mensagem</button>
- <output id="copyStatus" aria-live="polite"></output>
- <textarea hidden readonly aria-label="Mensagem para copiar" id="manualCopy" rows="4"></textarea>
- </form>`);
- const form=$('contactForm');
- if(feedback)$('message').oninput=()=> $('message').setCustomValidity('');
- function draft(){
-   const chosen=feedback?$('which').value:editions[edition].name;
-   const topic=feedback?$('topic').value:edition?'Pedido de pré-venda':'Pedido gratuito';
-   const subject='[TechFix] '+topic+' · '+chosen;
-   const msg=feedback?$('message').value.trim():edition?`Olá! Quero comprar o TechFix ${chosen} por ${reais(editions[edition].pre)} na pré-venda. Podem confirmar o prazo de entrega, o suporte e as condições de reemissão e enviar o link da InfinitePay?\n\nNome para a licença: `:'Olá! Gostaria de receber a edição gratuita TechFix Start para Windows 64 bits.';
-   if(!msg){$('message').setCustomValidity('Descreva o que aconteceu.');form.reportValidity();return}
-   return {subject,body:subject+'\n\n'+msg};
- }
- form.onsubmit=e=>{
-   e.preventDefault();
-   const mail=draft();
-   if(mail)location.href='mailto:'+address+'?subject='+encodeURIComponent(mail.subject)+'&body='+encodeURIComponent(mail.body);
- };
- form.oninput=()=>{$('copyStatus').textContent='';$('manualCopy').hidden=true};
- $('copyNote').onclick=async()=>{
-   const mail=draft();
-   if(!mail)return;
-   const status=$('copyStatus'),field=$('manualCopy');
-   try{await navigator.clipboard.writeText(mail.body);status.textContent='Mensagem copiada. Cole no seu e-mail e envie.'}
-   catch{field.hidden=false;field.value=mail.body;field.select();status.textContent='Copie o texto selecionado e envie pelo seu e-mail.'}
- };
+
+function order(i){
+ if(!i){location.href='https://github.com/crzlx/techfix/releases/download/v1.3.5/TechFix-1.3.5-Windows.zip';return}
+ const e=editions[i]
+ show('TechFix '+e.name,`<div class="label">Pré-venda • Licença vitalícia</div>${priceBlock(e)}
+ <p>Uma instalação no Windows 64 bits. A ativação é feita pelo Discord, com conferência da equipe.</p>
+ <div class="orderBox"><strong>Na loja do Discord</strong><p>Abra <b>#comprar-techfix</b>, escolha <b>${e.name}</b> e informe o nome para a licença. Confirme o prazo no atendimento privado antes de gerar seu link da InfinitePay.</p></div>
+ <a class="btn primary" href="https://discord.gg/PpwWHqQFUd" target="_blank" rel="noopener noreferrer">Entrar no Discord ${icon('diagonal')}</a>
+ <a class="textlink" href="https://discord.com/channels/1588455567322521656/1588456893867622472" target="_blank" rel="noopener noreferrer">Já sou membro • Abrir loja ${icon('right')}</a>`)
 }
-$('interest').onclick=()=>contact(false,0);
-$('feedback').onclick=()=>contact(true);
-if(location.hash==='#feedback')contact(true,['Start','Standard','Gamer','Premium'].indexOf(new URLSearchParams(location.search).get('edicao')));
-
-
+if(location.hash==='#feedback')show('Suporte TechFix','<p>Em #comprar-techfix, clique em Suporte. Descreva o problema no canal privado. Não envie senhas ou códigos de licença.</p><a class="btn primary" href="https://discord.gg/PpwWHqQFUd" target="_blank" rel="noopener noreferrer">Abrir Discord</a>')
 $('supportTop').onclick=()=>{
  show('Apoie o TechFix','<div class="label">Apoio voluntário</div><p>'+ $('supportText').textContent +'</p><a class="btn primary" target="_blank" rel="noopener noreferrer" href="'+$('livepix').href+'">Apoiar pelo LivePix '+icon('diagonal')+'</a><button class="textlink" id="supportBack">Continuar no site</button>');
  $('supportBack').onclick=()=>modal.close();

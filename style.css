@@ -177,3 +177,7 @@ footer .wrap{flex-direction:column;align-items:flex-start}.explain h3{margin:12p
 #contactForm small{overflow-wrap:anywhere}
 @media(max-width:980px){.steps ol{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:580px){.steps ol{grid-template-columns:1fr;gap:0}}
+
+.orderBox{border:1px solid #af88ff42;border-radius:16px;background:#b08bff0d;padding:18px;margin:18px 0}
+.orderBox p{margin-bottom:0}.orderBox strong,.steps a{color:#d0b3ff}
+#inside .textlink{margin-top:14px}.invitation .btn{text-align:center}

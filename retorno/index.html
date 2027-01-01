@@ -11,7 +11,7 @@
 <h1 id="title">Confira seu pedido</h1>
 <p id="info">O código de retorno está incompleto. Se você já pagou, fale com a TechFix pelo canal da compra antes de tentar pagar de novo.</p>
 <section hidden id="result"><code></code><button type="button">Copiar código</button></section>
-<a href="mailto:pedroscandido289@gmail.com">Falar por e-mail</a>
+<a href="https://discord.com/channels/1588455567322521656/1588456893867622472" target="_blank" rel="noopener noreferrer">Voltar ao Discord</a>
 <small>A TechFix verifica o pagamento diretamente com a InfinitePay antes de emitir a licença. Nunca envie senhas ou dados do cartão.</small>
 </main><script>
 const q=new URLSearchParams(location.search)
@@ -20,10 +20,10 @@ const parts=['order_nsu','slug','transaction_nsu'].map(k=>q.getAll(k).length===1
 if(/^TF-[a-f0-9]{32}$/.test(parts[0]) && parts.every(x=>/^[a-zA-Z0-9_.:-]{1,200}$/.test(x))){
  const code=parts.join('|')
  document.querySelector('section').hidden=false
- document.querySelector('h1').textContent='Envie seu código à TechFix'
- document.querySelector('p').textContent='Antes de fechar a página, copie o código e envie pelo canal em que fez a compra ou por e-mail. Guarde também o comprovante.'
+ document.querySelector('h1').textContent='Confirme no Discord'
+ document.querySelector('p').textContent='Copie o código e volte ao canal privado do seu pedido no Discord. Clique em Confirmar pagamento e cole o código no formulário. Guarde o comprovante.'
  document.querySelector('code').textContent=code
- document.querySelector('a').href+='?subject=Pedido%20TechFix&body='+encodeURIComponent(code)
+
  document.querySelector('button').onclick=async function(){
  try{await navigator.clipboard.writeText(code);this.textContent='Código copiado ✓'}
  catch{this.textContent='Selecione e copie o código acima'}
