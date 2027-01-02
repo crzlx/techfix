@@ -109,7 +109,7 @@ function order(i){
  if(!i){location.href='https://github.com/crzlx/techfix/releases/download/v1.3.6/TechFix-1.3.6-Windows.zip';return}
  const e=editions[i]
  show('TechFix '+e.name,`<div class="label">Pré-venda • Licença vitalícia</div>${priceBlock(e)}
- <p>Uma instalação no Windows 64 bits. A ativação é feita pelo Discord, com conferência da equipe.</p>
+ <p>Licença para uma instalação do Windows. A ativação é feita pelo Discord, com conferência da equipe.</p>
  <div class="orderBox"><strong>Na loja do Discord</strong><p>Abra <b>#comprar-techfix</b>, escolha <b>${e.name}</b> e informe o nome para a licença. Confirme o prazo no atendimento privado antes de gerar seu link da InfinitePay.</p></div>
  <a class="btn primary" href="https://discord.gg/PpwWHqQFUd" target="_blank" rel="noopener noreferrer">Entrar no Discord ${icon('diagonal')}</a>
  <a class="textlink" href="https://discord.com/channels/1588455567322521656/1588456893867622472" target="_blank" rel="noopener noreferrer">Já sou membro • Abrir loja ${icon('right')}</a>`)
