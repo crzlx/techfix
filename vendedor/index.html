@@ -1,26 +1,69 @@
 <!doctype html>
-<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; img-src 'self'">
-<title>TechFix • Painel do vendedor</title><link rel="stylesheet" href="style.css"><script src="app.js?v=4" defer></script>
-<body><header><div><strong><svg width="26" height="31" viewBox="0 0 26 32" fill="currentColor"><path d="M14 0H24L15 12H26L5 32L11 17H0Z"/></svg>TechFix</strong><i></i> Comercial</div><button id="exit" hidden>Sair</button></header>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src https://techfix-painel-vendas.techfix-crzlx.workers.dev; img-src 'self'">
+<title>TechFix • Painel do vendedor</title><link rel="stylesheet" href="style.css?v=5"><script src="app.js?v=5" defer></script>
+<body><header><div><strong><svg width="26" height="31" viewBox="0 0 26 32" fill="currentColor"><path d="M14 0H24L15 12H26L5 32L11 17H0Z"/></svg>TechFix</strong><i></i> Comercial</div><div><small id="sync"></small><button id="exit" hidden>Sair</button></div></header>
 <main>
-<section id="login"><div class="label">ÁREA DO VENDEDOR</div><h1>Suas vendas<span>.</span></h1><p id="intro">Acesse em um clique pelo Discord. Em <b>#comandos-comerciais</b>, clique em <b>Meu painel de vendas</b>. Só você vê a resposta, sem arquivo ou chave.</p>
+<section id="login"><svg class="art" viewBox="0 0 258 174" fill="none" aria-hidden="true">
+<defs>
+<linearGradient id="vio" x2=".8" y2="1"><stop stop-color="#efdaff"/><stop offset=".5" stop-color="#b381ff"/><stop offset="1" stop-color="#7442dc"/></linearGradient>
+<linearGradient id="light" x2=".4" y2=".9"><stop stop-color="#fff"/><stop offset="1" stop-color="#dfcbff"/></linearGradient>
+<linearGradient id="cash" x2=".8" y2=".8"><stop stop-color="#f4ffc2"/><stop offset="1" stop-color="#b1fb61"/></linearGradient>
+</defs>
+<ellipse cx="125" cy="149" rx="100" ry="14" fill="#230945" opacity=".45"/>
+<path d="M30 99Q3 33 119 24T202 128T30 99Z" stroke="#e4bdff" stroke-dasharray="4 6" opacity=".38"/>
+<g class="hovering"><g transform="rotate(-9 125 97)">
+<rect x="56" y="49" width="136" height="98" rx="18" fill="#571da5"/><rect x="56" y="44" width="136" height="98" rx="18" fill="url(#vio)"/>
+<path d="M77 109V24Q77 13 88 13H157Q168 13 168 24V109" fill="url(#light)"/>
+<path d="M90 34H130M90 44H112" stroke="#ac82ed" stroke-width="5" stroke-linecap="round"/>
+<path d="M92 79L110 62L125 70L151 49M139 49H151V61" stroke="#7036d2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="56" y="91" width="136" height="52" rx="14" fill="url(#vio)"/>
+<path d="M75 104H115" stroke="#f4deff" stroke-width="4" stroke-linecap="round"/>
+<rect x="147" y="99" width="51" height="28" rx="11" fill="#482173"/><circle cx="163" cy="113" r="6" fill="#d7ff91"/>
+</g></g>
+<g class="coin"><circle cx="194" cy="61" r="29" fill="#638431"/><circle cx="194" cy="57" r="29" fill="url(#cash)"/><circle cx="194" cy="57" r="23" stroke="#92ca45" stroke-width="2"/><path d="M197 39L181 60H191L188 74L207 52H196Z" fill="#462175"/></g>
+<g fill="#f3dcff" class="spark"><path d="M33 40Q34 53 46 54Q34 55 33 68Q32 55 20 54Q32 53 33 40M221 102Q222 114 234 115Q222 116 221 128Q220 116 208 115Q220 114 221 102"/><circle cx="55" cy="25" r="3"/><circle cx="37" cy="130" r="4"/></g>
+</svg>
+<div class="label">ÁREA DO VENDEDOR</div><h1>Suas vendas<span>.</span></h1><p id="intro">Acesse em um clique pelo Discord. Em <b>#comandos-comerciais</b>, clique em <b>Meu painel de vendas</b>. Só você vê a resposta, sem arquivo ou chave.</p>
 <a id="direct" class="main team" href="https://discord.com/channels/1588455567322521656/1588714347633446992/1588714793492025375">Ir para o painel no Discord ↗</a>
-<details id="web"><summary>Já escolhi Versão web no Discord</summary>
+<details id="web"><summary>Problemas para abrir a versão web?</summary>
 <form id="unlock"><div id="recover">
 <label>Link do botão Abrir painel<input id="link" type="password" autocomplete="off" placeholder="Cole o link copiado do Discord"></label>
-<small>Na resposta do bot, clique com o botão direito em Abrir painel e copie o link. Use a chave da mesma resposta.</small>
+<small>Na resposta do bot, clique com o botão direito em Abrir painel e copie o link. Se o bot enviou uma chave de contingência, use a chave da mesma resposta.</small>
 <details id="load"><summary>Recebi um arquivo vendas.tfx</summary><label>Escolha o anexo em vez do link<input id="file" type="file" accept=".tfx"></label></details></div>
 <label>Chave temporária do bot<input type="password" id="key" placeholder="Cole a chave enviada pelo bot" autocomplete="off" maxlength="40" required></label>
 <button class="main">Abrir meu painel →</button><p role="alert" id="error"></p></form>
 <a class="team" href="https://discord.com/channels/1588455567322521656/1588714347633446992">Ir para os comandos comerciais ↗</a>
 <small>Os dados são abertos neste navegador. A chave vale por 15 minutos.</small></details></section>
 <section hidden id="desk">
-<div class="hero"><div><div class="label" id="fresh"></div><h1 id="title"></h1><p id="rate"></p></div><div class="actions"><button id="copy"></button><a class="main" href="https://discord.com/channels/1588455567322521656/1588714347633446992" target="_blank" rel="noopener">Atualizar no Discord ↗</a></div></div>
-<nav><button>Visão geral</button><button>Tickets</button><button>Clientes</button><button>Comissões</button></nav>
+<div class="hero"><div><div class="label" id="fresh"></div><h1 id="title"></h1><p id="rate"></p></div><svg class="art" viewBox="0 0 258 174" fill="none" aria-hidden="true">
+<defs>
+<linearGradient id="hvio" x2=".8" y2="1"><stop stop-color="#efdaff"/><stop offset=".5" stop-color="#b381ff"/><stop offset="1" stop-color="#7442dc"/></linearGradient>
+<linearGradient id="hlight" x2=".4" y2=".9"><stop stop-color="#fff"/><stop offset="1" stop-color="#dfcbff"/></linearGradient>
+<linearGradient id="hcash" x2=".8" y2=".8"><stop stop-color="#f4ffc2"/><stop offset="1" stop-color="#b1fb61"/></linearGradient>
+</defs>
+<ellipse cx="125" cy="149" rx="100" ry="14" fill="#230945" opacity=".45"/>
+<path d="M30 99Q3 33 119 24T202 128T30 99Z" stroke="#e4bdff" stroke-dasharray="4 6" opacity=".38"/>
+<g class="hovering"><g transform="rotate(-9 125 97)">
+<rect x="56" y="49" width="136" height="98" rx="18" fill="#571da5"/><rect x="56" y="44" width="136" height="98" rx="18" fill="url(#hvio)"/>
+<path d="M77 109V24Q77 13 88 13H157Q168 13 168 24V109" fill="url(#hlight)"/>
+<path d="M90 34H130M90 44H112" stroke="#ac82ed" stroke-width="5" stroke-linecap="round"/>
+<path d="M92 79L110 62L125 70L151 49M139 49H151V61" stroke="#7036d2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="56" y="91" width="136" height="52" rx="14" fill="url(#hvio)"/>
+<path d="M75 104H115" stroke="#f4deff" stroke-width="4" stroke-linecap="round"/>
+<rect x="147" y="99" width="51" height="28" rx="11" fill="#482173"/><circle cx="163" cy="113" r="6" fill="#d7ff91"/>
+</g></g>
+<g class="coin"><circle cx="194" cy="61" r="29" fill="#638431"/><circle cx="194" cy="57" r="29" fill="url(#hcash)"/><circle cx="194" cy="57" r="23" stroke="#92ca45" stroke-width="2"/><path d="M197 39L181 60H191L188 74L207 52H196Z" fill="#462175"/></g>
+<g fill="#f3dcff" class="spark"><path d="M33 40Q34 53 46 54Q34 55 33 68Q32 55 20 54Q32 53 33 40M221 102Q222 114 234 115Q222 116 221 128Q220 116 208 115Q220 114 221 102"/><circle cx="55" cy="25" r="3"/><circle cx="37" cy="130" r="4"/></g>
+</svg>
+<div class="actions"><button id="copy"></button><a class="main" href="https://discord.com/channels/1588455567322521656/1588714347633446992" target="_blank" rel="noopener">Ir ao Discord ↗</a></div></div>
+<nav aria-label="Áreas do painel"><button><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>Visão geral</button><button><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4z M15 8v2m0 4v2"/></svg>Tickets</button><button><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M2 21a8 7 0 0 1 16 0M17 5q6 3 0 6m1 4q4 1 4 6"/></svg>Clientes</button><button><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18v14H3z M3 6l14-4v4 M21 11h-6v4h6"/></svg>Comissões</button></nav>
 <div class="toolbar"><h2 id="heading"></h2><select id="period" aria-label="Período de abertura"><option value="0">Todo o período</option><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option></select></div>
 <div id="metrics"></div>
+<section id="insights"><div><h3>Vendas por edição</h3><div id="bars"></div></div>
+<div class="avg"><h3>Ticket médio</h3><b id="average"></b><small id="count"></small></div></section>
+<div id="toast" role="status" hidden>✓ Dados de vendas atualizados</div>
 <div class="panel"><div class="toolbar"><h3 id="subtitle"></h3><div class="actions"><input id="search" type="search" placeholder="Cliente, edição ou ticket" aria-label="Pesquisar"><select id="filter" aria-label="Filtrar por situação"></select></div></div>
 <div id="rows"></div><button id="more" hidden>Mostrar mais</button></div>
-<footer>Valores por data de abertura do ticket. A comissão usa o total com desconto e a taxa registrada no pedido. Só fica disponível após pagamento, entrega da licença e aprovação do dono. Para ver dados novos, solicite outro painel no Discord.</footer></section>
+<footer>Valores por data de abertura do ticket. A comissão usa o total com desconto e a taxa registrada no pedido. Só fica disponível após pagamento, entrega da licença e aprovação do dono. O acesso dura 15 minutos. Depois, abra outra sessão pelo Discord.</footer></section>
 <dialog><button id="close">Fechar ×</button><div id="detail"></div></dialog>
 </main></body></html>
