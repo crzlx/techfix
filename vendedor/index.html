@@ -1,9 +1,11 @@
 <!doctype html>
 <html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; img-src 'self'">
-<title>TechFix • Painel do vendedor</title><link rel="stylesheet" href="style.css"><script src="app.js?v=3" defer></script>
+<title>TechFix • Painel do vendedor</title><link rel="stylesheet" href="style.css"><script src="app.js?v=4" defer></script>
 <body><header><div><strong><svg width="26" height="31" viewBox="0 0 26 32" fill="currentColor"><path d="M14 0H24L15 12H26L5 32L11 17H0Z"/></svg>TechFix</strong><i></i> Comercial</div><button id="exit" hidden>Sair</button></header>
 <main>
-<section id="login"><div class="label">ÁREA DO VENDEDOR</div><h1>Suas vendas<span>.</span></h1><p id="intro">No Discord, use <b>/painel</b> e clique em <b>Abrir painel</b> na resposta privada. Se o bot não enviou anexo, você só precisa do link e da chave.</p>
+<section id="login"><div class="label">ÁREA DO VENDEDOR</div><h1>Suas vendas<span>.</span></h1><p id="intro">Acesse em um clique pelo Discord. Em <b>#comandos-comerciais</b>, clique em <b>Meu painel de vendas</b>. Só você vê a resposta, sem arquivo ou chave.</p>
+<a id="direct" class="main team" href="https://discord.com/channels/1588455567322521656/1588714347633446992/1588714793492025375">Ir para o painel no Discord ↗</a>
+<details id="web"><summary>Já escolhi Versão web no Discord</summary>
 <form id="unlock"><div id="recover">
 <label>Link do botão Abrir painel<input id="link" type="password" autocomplete="off" placeholder="Cole o link copiado do Discord"></label>
 <small>Na resposta do bot, clique com o botão direito em Abrir painel e copie o link. Use a chave da mesma resposta.</small>
@@ -11,7 +13,7 @@
 <label>Chave temporária do bot<input type="password" id="key" placeholder="Cole a chave enviada pelo bot" autocomplete="off" maxlength="40" required></label>
 <button class="main">Abrir meu painel →</button><p role="alert" id="error"></p></form>
 <a class="team" href="https://discord.com/channels/1588455567322521656/1588714347633446992">Ir para os comandos comerciais ↗</a>
-<small>Os dados são abertos neste navegador. A chave vale por 15 minutos.</small></section>
+<small>Os dados são abertos neste navegador. A chave vale por 15 minutos.</small></details></section>
 <section hidden id="desk">
 <div class="hero"><div><div class="label" id="fresh"></div><h1 id="title"></h1><p id="rate"></p></div><div class="actions"><button id="copy"></button><a class="main" href="https://discord.com/channels/1588455567322521656/1588714347633446992" target="_blank" rel="noopener">Atualizar no Discord ↗</a></div></div>
 <nav><button>Visão geral</button><button>Tickets</button><button>Clientes</button><button>Comissões</button></nav>

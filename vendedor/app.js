@@ -11,7 +11,7 @@ let blob=location.hash.slice(1), data, tab=0, max=15, deadline=0;
 if(!blob && history.state?.until>Date.now())blob=history.state.payload||'';
 if(blob){
  history.replaceState({payload:blob,until:history.state?.until||Date.now()+900000},'',location.pathname);
- $('recover').hidden=true;
+ $('web').open=true; $('direct').hidden=true; $('recover').hidden=true;
  $('intro').textContent='Link recebido. Cole a chave da mesma resposta do bot. Não é preciso escolher arquivo.';
 }
 $('file').onchange=()=>{if($('file').files.length)$('link').value=''};
