@@ -1,11 +1,14 @@
 <!doctype html>
 <html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; img-src 'self'">
-<title>TechFix • Painel do vendedor</title><link rel="stylesheet" href="style.css"><script src="app.js?v=2" defer></script>
+<title>TechFix • Painel do vendedor</title><link rel="stylesheet" href="style.css"><script src="app.js?v=3" defer></script>
 <body><header><div><strong><svg width="26" height="31" viewBox="0 0 26 32" fill="currentColor"><path d="M14 0H24L15 12H26L5 32L11 17H0Z"/></svg>TechFix</strong><i></i> Comercial</div><button id="exit" hidden>Sair</button></header>
 <main>
-<section id="login"><div class="label">ÁREA DO VENDEDOR</div><h1>Suas vendas<span>.</span></h1><p id="intro">Entre pelo botão <b>Meu painel de vendas</b> em #comandos-comerciais do Discord. Volte pelo link privado que o bot enviar.</p>
-<form id="unlock"><label id="load">Arquivo do bot (.tfx)<input id="file" type="file" accept=".tfx"></label>
-<label>Chave privada do Discord<input type="password" id="key" placeholder="Cole a chave enviada pelo bot" autocomplete="off" maxlength="40" required></label>
+<section id="login"><div class="label">ÁREA DO VENDEDOR</div><h1>Suas vendas<span>.</span></h1><p id="intro">No Discord, use <b>/painel</b> e clique em <b>Abrir painel</b> na resposta privada. Se o bot não enviou anexo, você só precisa do link e da chave.</p>
+<form id="unlock"><div id="recover">
+<label>Link do botão Abrir painel<input id="link" type="password" autocomplete="off" placeholder="Cole o link copiado do Discord"></label>
+<small>Na resposta do bot, clique com o botão direito em Abrir painel e copie o link. Use a chave da mesma resposta.</small>
+<details id="load"><summary>Recebi um arquivo vendas.tfx</summary><label>Escolha o anexo em vez do link<input id="file" type="file" accept=".tfx"></label></details></div>
+<label>Chave temporária do bot<input type="password" id="key" placeholder="Cole a chave enviada pelo bot" autocomplete="off" maxlength="40" required></label>
 <button class="main">Abrir meu painel →</button><p role="alert" id="error"></p></form>
 <a class="team" href="https://discord.com/channels/1588455567322521656/1588714347633446992">Ir para os comandos comerciais ↗</a>
 <small>Os dados são abertos neste navegador. A chave vale por 15 minutos.</small></section>

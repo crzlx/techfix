@@ -8,12 +8,15 @@ const date=s=>new Date(instant(s)).toLocaleString('pt-BR',{dateStyle:'short',tim
 const make=(tag,text,cls='')=>{const el=document.createElement(tag);el.textContent=text;el.className=cls;return el};
 const decode=s=>Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),x=>x.charCodeAt(0));
 let blob=location.hash.slice(1), data, tab=0, max=15, deadline=0;
+if(!blob && history.state?.until>Date.now())blob=history.state.payload||'';
 if(blob){
- history.replaceState(null,'',location.pathname);
- $('load').hidden=true;
- $('intro').textContent='Cole a chave da resposta privada do TechFix no Discord para ver sua carteira.';
+ history.replaceState({payload:blob,until:history.state?.until||Date.now()+900000},'',location.pathname);
+ $('recover').hidden=true;
+ $('intro').textContent='Link recebido. Cole a chave da mesma resposta do bot. Não é preciso escolher arquivo.';
 }
-function leave(){location.replace(location.pathname)}
+$('file').onchange=()=>{if($('file').files.length)$('link').value=''};
+$('link').oninput=()=>{$('file').value=''};
+function leave(){history.replaceState(null,'',location.pathname);location.replace(location.pathname)}
 $('exit').onclick=leave;
 $('close').onclick=()=>modal.close();
 function check(){if(deadline && Date.now()>=deadline)leave()}
@@ -23,8 +26,19 @@ $('unlock').onsubmit=async e=>{
  e.preventDefault();$('error').textContent='';
  try{
   const file=$('file').files[0];
-  if(!blob && (!file || file.size>10000000))throw Error('Escolha o arquivo .tfx enviado pelo bot.');
-  const bytes=decode(blob||(await file.text()).trim());
+  let payload=blob;
+  if(!payload&&file&&file.size<=10000000)payload=(await file.text()).trim();
+  if(!payload){
+    const raw=$('link').value.trim();
+    if(!raw){$('error').textContent='Falta o link privado. Volte ao Discord e clique em Abrir painel na resposta de /painel.';return}
+    let u;
+    try{u=new URL(raw)}catch{}
+    if(u?.origin!=='https://crzlx.github.io'||u.pathname!=='/techfix/vendedor/'||!u.hash){
+      $('error').textContent='Este link não contém seus dados. Copie o link do botão no Discord, não o endereço da barra do navegador.';return
+    }
+    payload=u.hash.slice(1);
+  }
+  const bytes=decode(payload);
   const key=await crypto.subtle.importKey('raw',decode($('key').value.trim()),'AES-GCM',false,['decrypt']);
   const compressed=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12),additionalData:new TextEncoder().encode('TechFix-v1')},key,bytes.slice(12));
   const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'));
@@ -40,7 +54,9 @@ $('unlock').onsubmit=async e=>{
   $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(data.code);$('copy').textContent='Cupom copiado'}catch{$('copy').textContent=data.code}setTimeout(()=>$('copy').textContent=caption,2000)};
   change(0);blob='';$('unlock').reset();$('login').hidden=true;$('desk').hidden=$('exit').hidden=false;
   setInterval(check,2000);
- }catch(err){$('error').textContent=/^(Escolha o arquivo|Acesso expirado)/.test(err.message)?err.message:'Não foi possível abrir. Confira se o link, o arquivo e a chave são da mesma resposta. Use um navegador atualizado.'}
+ }catch(err){
+  $('error').textContent=err.message.startsWith('Acesso expirado')?err.message:'Confira se a chave e o link ou anexo vieram da mesma resposta de /painel.';
+}
 };
 function change(i){
  tab=i;max=15;$('search').value='';
@@ -95,3 +111,4 @@ function details(items){
  }
  modal.showModal();modal.scrollTop=0
 }
+window.addEventListener('hashchange',()=>{if(location.hash)location.reload()});
